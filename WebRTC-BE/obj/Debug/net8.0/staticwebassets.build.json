@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "rVl1AKinBdzYNwNRExIoQS+n+oXdlPaygZmmnae5Dl0=",
+  "Source": "WebRTC-BE",
+  "BasePath": "_content/WebRTC-BE",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}

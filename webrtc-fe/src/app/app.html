@@ -1,0 +1,89 @@
+<div class="webrtc-wrapper">
+  <h2>WebRTC P2P Test (Camera + Mic + Screen Share)</h2>
+
+  <div class="connection-row">
+    <div class="card">
+      <h3>My Connection ID</h3>
+      <textarea class="id-box" [value]="myId || 'Connecting...'" readonly></textarea>
+      <p class="hint">
+        Open another tab / incognito, copy this ID there as Target to call this tab.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Target Connection ID</h3>
+      <textarea
+        class="id-box"
+        [(ngModel)]="targetId"
+        placeholder="Paste other tab's Connection ID here"
+      ></textarea>
+      <button (click)="setTarget()" [disabled]="!targetId">Set Target</button>
+    </div>
+  </div>
+
+  <div class="controls-row">
+    <button (click)="startCamera()" [disabled]="!isSignalRConnected">
+      Start Camera + Mic
+    </button>
+
+    <button (click)="startScreenShare()" [disabled]="!isSignalRConnected">
+      Share Screen
+    </button>
+
+    <button (click)="call()" [disabled]="!targetId">
+      Call
+    </button>
+
+    <button (click)="toggleMic()" [disabled]="!isCameraStarted && !isScreenSharing">
+      {{ isMicOn ? 'Mute Mic' : 'Unmute Mic' }}
+    </button>
+
+    <button
+      (click)="toggleCamera()"
+      [disabled]="!isCameraStarted && !isScreenSharing"
+    >
+      {{ isCameraOn ? 'Turn Camera Off' : 'Turn Camera On' }}
+    </button>
+
+    <button class="danger" (click)="hangup()">
+      Hang Up
+    </button>
+  </div>
+
+  <div class="videos-row">
+    <div class="video-card">
+      <h3>Local</h3>
+      <video
+        #localVideo
+        autoplay
+        playsinline
+        muted
+        class="video-box"
+      ></video>
+    </div>
+
+    <div class="video-card">
+      <h3>Remote</h3>
+      <video
+        #remoteVideo
+        autoplay
+        playsinline
+        class="video-box"
+      ></video>
+    </div>
+  </div>
+
+  <div class="notes">
+    <h4>How to test on one machine</h4>
+    <ol>
+      <li>Run backend (.NET) and frontend (Angular).</li>
+      <li>Open <code>http://localhost:4200</code> in a normal window (Tab A).</li>
+      <li>Open <code>http://localhost:4200</code> in Incognito (Tab B).</li>
+      <li>Copy "My Connection ID" from Tab A → paste into Tab B Target and click Set.</li>
+      <li>Copy "My Connection ID" from Tab B → paste into Tab A Target and click Set.</li>
+      <li>On Tab A, click <strong>Start Camera + Mic</strong>, then <strong>Call</strong>.</li>
+      <li>You should see Tab A camera as remote video in Tab B.</li>
+      <li>Use Mic / Camera buttons to toggle during the call.</li>
+    </ol>
+  </div>
+</div>

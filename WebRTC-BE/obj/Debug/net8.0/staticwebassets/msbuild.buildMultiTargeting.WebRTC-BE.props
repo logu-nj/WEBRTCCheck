@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\build\WebRTC-BE.props" />
+</Project>
